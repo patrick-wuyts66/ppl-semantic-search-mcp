@@ -1,0 +1,15 @@
+{
+  // Type-checking of the auth Worker (`npm run typecheck` in cloudflare/).
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": ["./worker-configuration.d.ts"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "worker-configuration.d.ts", "../shared"]
+}

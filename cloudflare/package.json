@@ -1,0 +1,29 @@
+{
+  "name": "ppl-semantic-search-cloudflare",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Version 2: the PPL search MCP server on Cloudflare (see ../requirements-v2.md)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:auth": "wrangler dev -c auth/wrangler.jsonc",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p auth",
+    "types": "wrangler types && wrangler types -c auth/wrangler.jsonc auth/worker-configuration.d.ts",
+    "wrangler": "wrangler"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "workerd": false,
+    "core-js-pure": false
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.37.1",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,60 @@
+// Wrangler configuration of the MCP server Worker (requirements-v2.md).
+//
+// "Bindings" are how a Worker reaches other Cloudflare services: the code
+// sees env.AI, env.VECTORIZE and env.DB, and Cloudflare connects them to the
+// real services. No URL, no key in the code.
+//
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ppl-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The Agents SDK uses some Node APIs (e.g. AsyncLocalStorage).
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Plain settings, readable by the code as env.MIN_SCORE. Not secrets.
+  // 0.55: same as version 1, confirmed by the cloud eval (requirements-v2.md §5).
+  // MCP_RESOURCE and AUTH_ISSUER: the published addresses (phase 4);
+  // `wrangler dev` replaces them with the localhost ones from .dev.vars.
+  "vars": {
+    "MIN_SCORE": "0.55",
+    "MCP_RESOURCE": "https://ppl-mcp.example.com/mcp",
+    "AUTH_ISSUER": "https://ppl-auth.example.com"
+  },
+
+  // Service Binding to the auth server Worker: a private Worker-to-Worker
+  // call (RPC), not a URL. Used to check each access token.
+  "services": [{ "binding": "AUTH_SERVER", "service": "ppl-auth" }],
+
+  // host: see auth/wrangler.jsonc (otherwise requests look like they came to
+  // ppl-mcp.example.com and are refused by the Host check).
+  "dev": { "port": 8787, "host": "localhost:8787" },
+
+  // Published on our own domain (phase 4). Cloudflare creates the DNS record
+  // and the certificate. The *.workers.dev address and preview URLs are
+  // turned off: the Worker is reachable at one address only.
+  "routes": [{ "pattern": "ppl-mcp.example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Workers AI: runs @cf/baai/bge-m3.
+  // "remote": true -> with `wrangler dev`, the Worker runs on the PC but uses
+  // the real Cloudflare services (our data is there), not local stand-ins.
+  "ai": { "binding": "AI", "remote": true },
+
+  // Created 2026-12-19: 1,024 dimensions, cosine, metadata indexes
+  // "language" and "subject".
+  "vectorize": [{ "binding": "VECTORIZE", "index_name": "ppl-questions", "remote": true }],
+
+  // Created 2026-12-19, region WEUR. The id is not a secret: it only works
+  // with this account's credentials.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ppl",
+      "database_id": "<your D1 database id>",
+      "migrations_dir": "migrations",
+      "remote": true
+    }
+  ]
+}

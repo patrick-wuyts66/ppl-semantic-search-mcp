@@ -1,0 +1,40 @@
+// Cloudflare configuration of the auth server Worker (requirements-v2.md §7).
+// Run locally with `npm run dev:auth` in cloudflare/ (http://localhost:8788).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ppl-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Needed by the library for Client ID Metadata Documents: outgoing fetches
+  // can only reach the public internet (protection against SSRF).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+
+  // The published addresses (phase 4). `wrangler dev` replaces them with the
+  // localhost ones from .dev.vars.
+  "vars": {
+    "ISSUER": "https://ppl-auth.example.com",
+    "MCP_RESOURCE": "https://ppl-mcp.example.com/mcp"
+  },
+  // Secrets, never in this file: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+  // ALLOWED_EMAILS (comma-separated). Locally in .dev.vars (gitignored);
+  // deployed with `wrangler deploy --secrets-file <temporary JSON file>`
+  // (phase 4) or `wrangler secret put NAME`. Cloudflare keeps them encrypted
+  // with the Worker; they can be replaced or deleted, never read back.
+
+  // Grants, tokens (as hashes), registered clients. Created 2026-12-21.
+  // With `wrangler dev` it is a local simulation (not "remote"): tests do
+  // not touch the real store, nor its free daily write quota.
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "<your KV namespace id>" }],
+
+  // host: without it, wrangler dev rewrites request URLs to the first route
+  // (https://ppl-auth.example.com), so the library sees another origin
+  // than ISSUER and answers 404 to everything.
+  "dev": { "port": 8788, "host": "localhost:8788" },
+
+  // Published on our own domain (phase 4). Cloudflare creates the DNS record
+  // and the certificate. The *.workers.dev address and preview URLs are
+  // turned off: the Worker is reachable at one address only.
+  "routes": [{ "pattern": "ppl-auth.example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

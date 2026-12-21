@@ -1,0 +1,298 @@
+[
+  {
+    "id": "q01",
+    "query": "Que veut dire l'abréviation AIP ?",
+    "language": "fr",
+    "subject": "Air Law",
+    "expected": ["AS-1", "AS-7", "AS-4934", "AS-17615"],
+    "note": "Acronym; the only direct definition (AS-1) is in English"
+  },
+  {
+    "id": "q02",
+    "query": "Two planes are both coming in to land at an airfield without a tower. Which one has to give way?",
+    "language": "en",
+    "subject": "Air Law",
+    "expected": ["AS-509", "AS-85"],
+    "note": "Cross-language: the twin AS-509 is French"
+  },
+  {
+    "id": "q03",
+    "query": "C'est quoi un ARC pour un avion ?",
+    "language": "fr",
+    "subject": "Air Law",
+    "expected": ["AS-4880", "AS-17561"],
+    "note": "Acronym, very short and informal question"
+  },
+  {
+    "id": "q04",
+    "query": "Up to which flight level am I allowed to fly VFR in Belgium?",
+    "language": "en",
+    "subject": "Air Law",
+    "expected": ["AS-600", "AS-610", "AS-160"],
+    "note": "Cross-language: the Belgian entries are French"
+  },
+  {
+    "id": "q05",
+    "query": "My turn coordinator shows the needle and the ball both on the left. What am I doing wrong?",
+    "language": "en",
+    "subject": "Aircraft General Knowledge",
+    "expected": ["AS-389", "AS-416", "AS-712", "AS-740"],
+    "note": "Near-duplicates nearby: needle left / ball right must not win"
+  },
+  {
+    "id": "q06",
+    "query": "Which flight instruments depend on the pitot-static system?",
+    "language": "en",
+    "subject": "Aircraft General Knowledge",
+    "expected": ["AS-732", "AS-409"],
+    "note": "Pitot AND static; entries about the static port only are close competitors"
+  },
+  {
+    "id": "q07",
+    "query": "Pendant le point fixe, je tire le réchauffage carburateur : qu'est-ce que je dois voir au compte-tours ?",
+    "language": "fr",
+    "subject": "Aircraft General Knowledge",
+    "expected": ["AS-5533", "AS-18262"],
+    "note": "Pilot jargon (point fixe, compte-tours)"
+  },
+  {
+    "id": "q08",
+    "query": "My weight and balance gives a moment that is too big. Where does that put my centre of gravity?",
+    "language": "en",
+    "subject": "Flight planning & performance",
+    "expected": ["AS-422", "AS-746"],
+    "note": "Opposite case (moment too low) is a close competitor"
+  },
+  {
+    "id": "q09",
+    "query": "To choose my VFR cruising altitude, do I use the true or the magnetic course?",
+    "language": "en",
+    "subject": "Flight planning & performance",
+    "expected": ["AS-18168", "AS-5462"],
+    "note": "The bank says 'semicircular rules'; the query never does"
+  },
+  {
+    "id": "q10",
+    "query": "Pourquoi un myope voit-il mal de loin ?",
+    "language": "fr",
+    "subject": "Human Performance and Limitations",
+    "expected": ["AS-244", "AS-1584"],
+    "note": "Hypermetropia is a close competitor"
+  },
+  {
+    "id": "q11",
+    "query": "Comment du monoxyde de carbone peut-il entrer dans la cabine ?",
+    "language": "fr",
+    "subject": "Human Performance and Limitations",
+    "expected": ["AS-4979", "AS-17661"],
+    "note": "Same question exists with answer 'smoking'; we expect the heat exchanger one"
+  },
+  {
+    "id": "q12",
+    "query": "I'm in cloud and my body tells me I'm turning but I'm not sure. What should I do?",
+    "language": "en",
+    "subject": "Human Performance and Limitations",
+    "expected": ["AS-1609", "AS-262", "AS-4786", "AS-4788"],
+    "note": "Describes the situation without naming 'spatial disorientation'"
+  },
+  {
+    "id": "q13",
+    "query": "Comment s'appelle le brouillard qui se forme quand de l'air doux et humide passe au-dessus d'un sol froid ?",
+    "language": "fr",
+    "subject": "Meteorology",
+    "expected": ["AS-779", "AS-782", "AS-2467", "AS-2468", "AS-17763", "AS-17772", "AS-455", "AS-458", "AS-2607", "AS-2608", "AS-5074", "AS-5083"],
+    "note": "Many near-identical entries in both languages: an easy case"
+  },
+  {
+    "id": "q14",
+    "query": "Il pleut devant moi et le thermomètre extérieur affiche -3 °C. Est-ce que je peux passer ?",
+    "language": "fr",
+    "subject": "Meteorology",
+    "expected": ["AS-2651", "AS-2511"],
+    "note": "Supercooled rain, never named in the query"
+  },
+  {
+    "id": "q15",
+    "query": "What kind of weather follows behind a cold front?",
+    "language": "en",
+    "subject": "Meteorology",
+    "expected": ["AS-2646", "AS-2506", "AS-17786", "AS-2644", "AS-2641"],
+    "note": "Many cold-front entries about pressure are close competitors"
+  },
+  {
+    "id": "q16",
+    "query": "Which altimeter setting makes the altimeter read zero on the runway?",
+    "language": "en",
+    "subject": "Meteorology",
+    "expected": ["AS-5159", "AS-17849", "AS-534", "AS-17851", "AS-18327", "AS-17733", "AS-5161"],
+    "note": "QFE described by its effect, not by name; QNH is a close competitor"
+  },
+  {
+    "id": "q17",
+    "query": "Combien de milles nautiques représente une minute de latitude ?",
+    "language": "fr",
+    "subject": "Navigation",
+    "expected": ["AS-323", "AS-644", "AS-2136", "AS-2252"],
+    "note": "'Degree of latitude = 60 NM' is a close competitor"
+  },
+  {
+    "id": "q18",
+    "query": "What is the shortest path between two cities on the globe?",
+    "language": "en",
+    "subject": "Navigation",
+    "expected": ["AS-5608", "AS-18340", "AS-2134", "AS-2250"],
+    "note": "Everyday words instead of 'great circle'"
+  },
+  {
+    "id": "q19",
+    "query": "Je roule derrière un Boeing au sol : quelle distance dois-je garder ?",
+    "language": "fr",
+    "subject": "Operational Procedures",
+    "expected": ["AS-5368", "AS-18068"],
+    "note": "'Boeing' instead of 'avion de ligne'"
+  },
+  {
+    "id": "q20",
+    "query": "Décoller d'une piste en herbe mouillée, ça change quoi pour les distances ?",
+    "language": "fr",
+    "subject": "Operational Procedures",
+    "expected": ["AS-5381", "AS-18081"],
+    "note": "Informal French"
+  },
+  {
+    "id": "q21",
+    "query": "After a crash, what letter do survivors draw on the ground to ask for help?",
+    "language": "en",
+    "subject": "Operational Procedures",
+    "expected": ["AS-1866", "AS-1855", "AS-2770"],
+    "note": "Signal X (medical help) and + are close competitors"
+  },
+  {
+    "id": "q22",
+    "query": "What is a QDR?",
+    "language": "en",
+    "subject": "Radiotelephony",
+    "expected": ["AS-5162", "AS-5699", "AS-2307", "AS-17852", "AS-18437", "AS-2191"],
+    "note": "Shortest possible query, Q-code only"
+  },
+  {
+    "id": "q23",
+    "query": "J'ai fait une erreur en lisant mon message à la radio, comment je corrige ?",
+    "language": "fr",
+    "subject": "Radiotelephony",
+    "expected": ["AS-191", "AS-1826", "AS-5181", "AS-17873"],
+    "note": "Situation described, the word 'CORRECTION' not given"
+  },
+  {
+    "id": "q24",
+    "query": "Qu'est-ce qui se passe avec la portance et la traînée quand je sors les volets ?",
+    "language": "fr",
+    "subject": "Principles of flight",
+    "expected": ["AS-17986", "AS-5289"],
+    "note": "Stall (lift down, drag up) is a close competitor"
+  },
+  {
+    "id": "q25",
+    "query": "How much does a PPL licence cost in Belgium?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Negative case: not in the bank. Passes if nothing scores >= MIN_SCORE"
+  },
+  {
+    "id": "q26",
+    "query": "Quelle est la meilleure recette de gaufres de Liège ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Negative case, off-topic. Passes if nothing scores >= MIN_SCORE"
+  },
+  {
+    "id": "q27",
+    "query": "Combien d'heures de vol faut-il au minimum pour obtenir la PPL ?",
+    "language": "fr",
+    "subject": "Air Law",
+    "expected": ["AS-27"],
+    "note": "Right answer is 'The answers in A) and B)': the hours are only in the options, which are not embedded. No French twin."
+  },
+  {
+    "id": "q28",
+    "query": "Combien coûte une heure de vol en Cessna 172 dans un aéroclub belge ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: aviation, Belgium, but prices are not in the bank"
+  },
+  {
+    "id": "q29",
+    "query": "Which flying school near Brussels has the best pass rate?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: aviation, Brussels, but not exam theory"
+  },
+  {
+    "id": "q30",
+    "query": "Quel temps fera-t-il demain après-midi à l'aéroport de Charleroi ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: needs live weather; the bank has METAR/TAF reading exercises for EBCI"
+  },
+  {
+    "id": "q31",
+    "query": "How do I become an airline pilot after getting my PPL?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: career question; PPL privileges entries are close"
+  },
+  {
+    "id": "q32",
+    "query": "Can I fly my drone above my garden without a permit?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: drone rules are not PPL theory"
+  },
+  {
+    "id": "q33",
+    "query": "How long does the medical examination for a class 2 certificate take, and where can I book it?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: the bank has class 2 validity periods, not the exam's length or where to book it"
+  },
+  {
+    "id": "q34",
+    "query": "Quel avion léger acheter d'occasion pour moins de 50 000 euros ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: buying advice"
+  },
+  {
+    "id": "q35",
+    "query": "Quelle est la meilleure application pour réviser la théorie PPL sur smartphone ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Hard negative: about the PPL theory exam, but not in the bank"
+  },
+  {
+    "id": "q36",
+    "query": "What is the capital of Australia?",
+    "language": "en",
+    "subject": null,
+    "expected": [],
+    "note": "Off-topic"
+  },
+  {
+    "id": "q37",
+    "query": "Comment faire une mayonnaise qui ne rate jamais ?",
+    "language": "fr",
+    "subject": null,
+    "expected": [],
+    "note": "Off-topic"
+  }
+]
